@@ -1,5 +1,4 @@
 import os
-from distutils.util import strtobool
 import gradio as gr
 import logging
 from gradio.components import Component
@@ -8,6 +7,18 @@ from src.webui.webui_manager import WebuiManager
 from src.utils import config
 
 logger = logging.getLogger(__name__)
+
+try:
+    from distutils.util import strtobool
+except ModuleNotFoundError:
+    # Python 3.12+ removed distutils; keep equivalent truthy parsing behavior.
+    def strtobool(val: str) -> int:
+        val = val.lower()
+        if val in {"y", "yes", "t", "true", "on", "1"}:
+            return 1
+        if val in {"n", "no", "f", "false", "off", "0"}:
+            return 0
+        raise ValueError(f"invalid truth value {val!r}")
 
 async def close_browser(webui_manager: WebuiManager):
     """

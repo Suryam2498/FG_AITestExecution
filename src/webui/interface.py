@@ -4,8 +4,6 @@ from src.webui.webui_manager import WebuiManager
 from src.webui.components.agent_settings_tab import create_agent_settings_tab
 from src.webui.components.browser_settings_tab import create_browser_settings_tab
 from src.webui.components.browser_use_agent_tab import create_browser_use_agent_tab
-from src.webui.components.deep_research_agent_tab import create_deep_research_agent_tab
-from src.webui.components.load_save_config_tab import create_load_save_config_tab
 
 theme_map = {
     "Default": gr.themes.Default(),
@@ -40,6 +38,18 @@ def create_ui(theme_name="Ocean"):
         padding: 15px;
         border-radius: 10px;
     }
+    .top-right-logo {
+        position: fixed !important;
+        top: 12px;
+        right: 18px;
+        width: 220px !important;
+        max-width: 42vw !important;
+        z-index: 999;
+        background: transparent !important;
+    }
+    .top-right-logo img {
+        object-fit: contain !important;
+    }
     """
 
     # dark mode in default
@@ -59,11 +69,21 @@ def create_ui(theme_name="Ocean"):
     with gr.Blocks(
             title="Browser Use WebUI", theme=theme_map[theme_name], css=css, js=js_func,
     ) as demo:
+        gr.Image(
+            value="assets/fg.png",
+            show_label=False,
+            container=False,
+            interactive=False,
+            show_download_button=False,
+            show_fullscreen_button=False,
+            elem_classes=["top-right-logo"],
+        )
+
         with gr.Row():
             gr.Markdown(
                 """
-                # 🌐 Browser Use WebUI
-                ### Control your browser with AI assistance
+                # 🌐 FG Test Case Automation
+                ### Powered AI Agent
                 """,
                 elem_classes=["header-text"],
             )
@@ -77,19 +97,5 @@ def create_ui(theme_name="Ocean"):
 
             with gr.TabItem("🤖 Run Agent"):
                 create_browser_use_agent_tab(ui_manager)
-
-            with gr.TabItem("🎁 Agent Marketplace"):
-                gr.Markdown(
-                    """
-                    ### Agents built on Browser-Use
-                    """,
-                    elem_classes=["tab-header-text"],
-                )
-                with gr.Tabs():
-                    with gr.TabItem("Deep Research"):
-                        create_deep_research_agent_tab(ui_manager)
-
-            with gr.TabItem("📁 Load & Save Config"):
-                create_load_save_config_tab(ui_manager)
 
     return demo

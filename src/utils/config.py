@@ -8,6 +8,7 @@ PROVIDER_DISPLAY_NAMES = {
     "moonshot": "MoonShot",
     "unbound": "Unbound AI",
     "ibm": "IBM",
+    "groq": "Groq",
     "grok": "Grok",
 }
 
@@ -26,6 +27,14 @@ model_names = {
     "alibaba": ["qwen-plus", "qwen-max", "qwen-vl-max", "qwen-vl-plus", "qwen-turbo", "qwen-long"],
     "moonshot": ["moonshot-v1-32k-vision-preview", "moonshot-v1-8k-vision-preview"],
     "unbound": ["gemini-2.0-flash", "gpt-4o-mini", "gpt-4o", "gpt-4.5-preview"],
+    "groq": [
+        "llama-3.1-8b-instant",
+        "gemma2-9b-it",
+        "llama-3.1-70b-versatile",
+        "llama-3.3-70b-versatile",
+        "mixtral-8x7b-32768",
+        "qwen-qwq-32b",
+    ],
     "grok": [
         "grok-3",
         "grok-3-fast",
